@@ -10,11 +10,11 @@ const REFRESH_MS = 60000;
 const MAX_ZOOM = 10;
 const LOGO = `${process.env.PUBLIC_URL || ""}/logo192.png`;
 
-/** Brand bar. Not a link, so a stray tap cannot close the drawings. */
-const Brand = () => <header className="dsn-brand"><img src={LOGO} alt="" width="34" height="34" /><span>ShineOne <em>Estate</em></span></header>;
+/** The same logo and name as the website header (Layout.jsx). Not a link, so a stray tap cannot close the drawings. */
+const Brand = () => <header className="dsn-brand"><img src={LOGO} alt="" width="34" height="34" /><span>ShineOne Estate</span></header>;
 
 /** One drawing: pinch, wheel or double tap to zoom, drag to move. */
-export function Drawing({ src, alt }) {
+export function Drawing({ src, alt, onReady }) {
   const box = useRef(null), img = useRef(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -65,7 +65,8 @@ export function Drawing({ src, alt }) {
   return (
     <div className="dsn-stage" ref={box} aria-busy={!ready && !failed}>
       {failed ? <p className="dsn-msg">This drawing could not be loaded. Check your internet and open the link again.</p>
-        : <img ref={img} src={src} alt={alt} draggable={false} onLoad={() => setReady(true)} onError={() => setFailed(true)} />}
+        : <img ref={img} src={src} alt={alt} draggable={false} onLoad={() => { setReady(true); if (onReady) onReady(); }} onError={() => setFailed(true)} />}
+      {!ready && !failed && <p className="dsn-msg dsn-wait">Loading the drawing…</p>}
     </div>
   );
 }
@@ -98,6 +99,9 @@ export default function DesignPage() {
     return () => { clearInterval(t); document.removeEventListener("visibilitychange", again); };
   }, [load]);
 
+  // Once the first drawing is on screen, fetch the others so that switching options is instant.
+  const preload = () => (options || []).forEach((o) => (o.pages || []).forEach((u) => { new Image().src = u; }));
+
   if (state === "loading") return <main className="dsn" aria-busy="true"><Brand /></main>;
   const list = (options || []).filter((o) => Array.isArray(o.pages) && o.pages.length);
   if (!list.length) return <main className="dsn"><Brand /><p className="dsn-msg">{state === "offline" ? "The drawings could not be loaded. Check your internet and try again." : state === "none" ? "This link is not active. Please ask for a new one." : "The drawings will appear here soon."}</p></main>;
@@ -111,7 +115,7 @@ export default function DesignPage() {
           {list.map((o, n) => <button key={n} type="button" aria-pressed={n === i} onClick={() => { setAt(n); setPage(0); }}><b>Option {n + 1}</b>{o.name && <span>{o.name}</span>}</button>)}
         </nav>
       )}
-      <Drawing key={cur.pages[p]} src={cur.pages[p]} alt={`Option ${i + 1}${cur.name ? ", " + cur.name : ""}`} />
+      <Drawing key={cur.pages[p]} src={cur.pages[p]} alt={`Option ${i + 1}${cur.name ? ", " + cur.name : ""}`} onReady={preload} />
       {cur.pages.length > 1 && (
         <nav className="dsn-pages" aria-label="Page">
           {cur.pages.map((u, n) => <button key={u} type="button" aria-pressed={n === p} aria-label={`Page ${n + 1}`} onClick={() => setPage(n)}>{n + 1}</button>)}
