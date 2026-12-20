@@ -106,6 +106,12 @@ function main() {
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
     .replace(/<main id="seo-fallback"[\s\S]*?<\/main>/, "");
   write(path.join("admin", "index.html"), noindex(base, "Admin | ShineOne Estate"));
+  // Client design links (/design#<code>): no company text, and a neutral title and picture in chat previews.
+  write(path.join("design", "index.html"), noindex(base, "Design options")
+    .replace(/<meta (?:name|property)="(?:description|keywords|author|og:[^"]*|twitter:[^"]*)"[^>]*>/g, "")
+    .replace(/<link rel="canonical"[^>]*>/, "")
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "")
+    .replace(/<body style="background:#0C0F1A">/i, '<body style="background:#fff">'));
   write("404.html", noindex(base, "Page not found | ShineOne Estate"));
 
   const today = new Date().toISOString().slice(0, 10);

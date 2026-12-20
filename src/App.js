@@ -15,6 +15,7 @@ const GalleryPage = lazy(() => import('./pages/GalleryPage'));
 const LocationsPage = lazy(() => import('./pages/LocationsPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const DesignPage = lazy(() => import('./pages/DesignPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 /** Old links used HashRouter (/#/admin). Move them to the matching real path once, keeping history clean. */
@@ -41,7 +42,7 @@ function Admin() {
 const Loading = () => {
   const { pathname } = useLocation();
   const dark = pathname === '/' || pathname.startsWith('/admin');
-  return <div style={{ minHeight: '100vh', background: dark ? '#0C0F1A' : '#F7F5F0' }} aria-busy="true" />;
+  return <div style={{ minHeight: '100vh', background: dark ? '#0C0F1A' : pathname.startsWith('/design') ? '#fff' : '#F7F5F0' }} aria-busy="true" />;
 };
 
 export function AppRoutes() {
@@ -58,6 +59,8 @@ export function AppRoutes() {
         <Route path="/locations" element={<LocationsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/design" element={<DesignPage />} />
+        <Route path="/design/:slug" element={<DesignPage />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

@@ -2,5 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /design
 
 Sitemap: https://www.shineoneestate.co.in/sitemap.xml

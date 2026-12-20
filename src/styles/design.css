@@ -1,0 +1,15 @@
+/* Client design link: drawings only, full screen. */
+.dsn { position: fixed; inset: 0; display: flex; flex-direction: column; background: #fff; color: #14262c; font-family: Inter, Arial, sans-serif; overflow: hidden; }
+.dsn-tabs { display: flex; overflow-x: auto; background: #0f3d4a; flex: none; }
+.dsn-tabs button { flex: 1 0 auto; min-width: 84px; min-height: 52px; padding: 6px 14px; border: 0; border-left: 1px solid #2a5664; background: none; color: #fff; font: inherit; font-size: 14px; line-height: 1.25; cursor: pointer; }
+.dsn-tabs button:first-child { border-left: 0; }
+.dsn-tabs b { display: block; font-size: 16px; }
+.dsn-tabs button[aria-pressed="true"] { background: #c93c19; }
+.dsn button:focus-visible { outline: 3px solid #f08a6c; outline-offset: -3px; }
+.dsn-stage { flex: 1; min-height: 0; position: relative; overflow: hidden; touch-action: none; cursor: grab; }
+.dsn-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 0 0; user-select: none; -webkit-user-select: none; }
+.dsn-pages { display: flex; justify-content: center; gap: 8px; padding: 8px; flex: none; }
+.dsn-pages button { width: 44px; height: 44px; border: 1px solid #b9c6c9; border-radius: 8px; background: #fff; color: #14262c; font: inherit; cursor: pointer; }
+.dsn-pages button[aria-pressed="true"] { background: #0f3d4a; border-color: #0f3d4a; color: #fff; }
+.dsn-msg { margin: auto; padding: 24px; max-width: 420px; text-align: center; font-size: 17px; line-height: 1.5; }
+@media (max-width: 700px) { .dsn-tabs span { display: none; } .dsn-tabs button { padding: 6px 10px; min-height: 48px; } }
