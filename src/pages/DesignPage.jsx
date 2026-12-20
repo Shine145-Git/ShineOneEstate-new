@@ -4,10 +4,14 @@ import usePageMeta from "../hooks/usePageMeta";
 import { fetchFromServers } from "../services/stashr";
 import "../styles/design.css";
 
-// A client's private design link: /design#<project code>. Only the drawings are shown, full screen.
+// A client's private design link: /design#<project code>. The ShineOne Estate header and the drawings, full screen.
 // The options are uploaded in Stashr (ShineOne Estate Manager, "Client designs") and appear here by themselves.
 const REFRESH_MS = 60000;
 const MAX_ZOOM = 10;
+const LOGO = `${process.env.PUBLIC_URL || ""}/logo192.png`;
+
+/** Brand bar. Not a link, so a stray tap cannot close the drawings. */
+const Brand = () => <header className="dsn-brand"><img src={LOGO} alt="" width="34" height="34" /><span>ShineOne <em>Estate</em></span></header>;
 
 /** One drawing: pinch, wheel or double tap to zoom, drag to move. */
 export function Drawing({ src, alt }) {
@@ -67,7 +71,7 @@ export function Drawing({ src, alt }) {
 }
 
 export default function DesignPage() {
-  usePageMeta({ title: "Design options", description: "", path: "/design", noindex: true });
+  usePageMeta({ title: "Design options | ShineOne Estate", description: "", path: "/design", noindex: true });
   const { slug } = useParams();
   const { hash } = useLocation();
   const code = (slug || decodeURIComponent(hash.slice(1))).trim().toLowerCase();
@@ -94,13 +98,14 @@ export default function DesignPage() {
     return () => { clearInterval(t); document.removeEventListener("visibilitychange", again); };
   }, [load]);
 
-  if (state === "loading") return <main className="dsn" aria-busy="true" />;
+  if (state === "loading") return <main className="dsn" aria-busy="true"><Brand /></main>;
   const list = (options || []).filter((o) => Array.isArray(o.pages) && o.pages.length);
-  if (!list.length) return <main className="dsn"><p className="dsn-msg">{state === "offline" ? "The drawings could not be loaded. Check your internet and try again." : state === "none" ? "This link is not active. Please ask for a new one." : "The drawings will appear here soon."}</p></main>;
+  if (!list.length) return <main className="dsn"><Brand /><p className="dsn-msg">{state === "offline" ? "The drawings could not be loaded. Check your internet and try again." : state === "none" ? "This link is not active. Please ask for a new one." : "The drawings will appear here soon."}</p></main>;
   const i = Math.min(at, list.length - 1), cur = list[i], p = Math.min(page, cur.pages.length - 1);
 
   return (
     <main className="dsn">
+      <Brand />
       {list.length > 1 && (
         <nav className="dsn-tabs" aria-label="Design option">
           {list.map((o, n) => <button key={n} type="button" aria-pressed={n === i} onClick={() => { setAt(n); setPage(0); }}><b>Option {n + 1}</b>{o.name && <span>{o.name}</span>}</button>)}

@@ -106,8 +106,8 @@ function main() {
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
     .replace(/<main id="seo-fallback"[\s\S]*?<\/main>/, "");
   write(path.join("admin", "index.html"), noindex(base, "Admin | ShineOne Estate"));
-  // Client design links (/design#<code>): no company text, and a neutral title and picture in chat previews.
-  write(path.join("design", "index.html"), noindex(base, "Design options")
+  // Client design links (/design#<code>): brand name only, no marketing text or picture in chat previews.
+  write(path.join("design", "index.html"), noindex(base, "Design options | ShineOne Estate")
     .replace(/<meta (?:name|property)="(?:description|keywords|author|og:[^"]*|twitter:[^"]*)"[^>]*>/g, "")
     .replace(/<link rel="canonical"[^>]*>/, "")
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "")
