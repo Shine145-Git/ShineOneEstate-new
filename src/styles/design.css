@@ -1,7 +1,10 @@
 /* Client design link: ShineOne Estate bar and the drawings, full screen. Same colours and serif as brand.css. */
 .dsn { position: fixed; inset: 0; display: flex; flex-direction: column; background: #fff; color: #1D1A16; font-family: Inter, Arial, sans-serif; overflow: hidden; }
-.dsn-brand { display: flex; align-items: center; gap: 10px; flex: none; min-height: 64px; padding: 0 clamp(16px, 4vw, 48px); background: #FBF6EE; color: #1D1A16; font-family: "Newsreader", "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; line-height: 1.6; }
-.dsn-brand img { width: 34px; height: 34px; border-radius: 8px; display: block; }
+.dsn-brand { display: flex; align-items: center; gap: 14px; flex: none; min-height: 84px; padding: 10px clamp(16px, 4vw, 48px); background: linear-gradient(180deg, #FFFCF7 0%, #F6EEE0 100%); color: #1D1A16; border-bottom: 3px solid #B8893B; box-shadow: 0 4px 14px rgba(29,26,22,.08); position: relative; z-index: 2; }
+.dsn-brand img { width: 48px; height: 48px; border-radius: 11px; display: block; box-shadow: 0 2px 8px rgba(29,26,22,.18); }
+.dsn-brand div { display: flex; flex-direction: column; gap: 2px; }
+.dsn-name { font-family: "Newsreader", "Cormorant Garamond", Georgia, serif; font-size: clamp(1.5rem, 4.5vw, 1.9rem); font-weight: 600; letter-spacing: .01em; line-height: 1.1; }
+.dsn-brand small { font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: #8A6A2E; font-weight: 600; }
 .dsn-tabs { display: flex; overflow-x: auto; background: #1F4D3A; flex: none; }
 .dsn-tabs button { flex: 1 0 auto; min-width: 84px; min-height: 52px; padding: 6px 14px; border: 0; border-left: 1px solid #3B6B56; background: none; color: #fff; font: inherit; font-size: 14px; line-height: 1.25; cursor: pointer; }
 .dsn-tabs button:first-child { border-left: 0; }

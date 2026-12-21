@@ -11,7 +11,7 @@ const MAX_ZOOM = 10;
 const LOGO = `${process.env.PUBLIC_URL || ""}/logo192.png`;
 
 /** The same logo and name as the website header (Layout.jsx). Not a link, so a stray tap cannot close the drawings. */
-const Brand = () => <header className="dsn-brand"><img src={LOGO} alt="" width="34" height="34" /><span>ShineOne Estate</span></header>;
+const Brand = () => <header className="dsn-brand"><img src={LOGO} alt="" width="48" height="48" /><div><span className="dsn-name">ShineOne Estate</span><small>Floor plan options</small></div></header>;
 
 /** One drawing: pinch, wheel or double tap to zoom, drag to move. */
 export function Drawing({ src, alt, onReady }) {
